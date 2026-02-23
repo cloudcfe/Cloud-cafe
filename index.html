@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLOUD CAFE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav h2{
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00f2fe;
+}
+
+/* Hero Section */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:50px;
+    animation:fadeInDown 1.5s ease;
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:18px;
+    animation:fadeInUp 2s ease;
+}
+
+.btn{
+    padding:12px 30px;
+    background:#00f2fe;
+    color:black;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #00f2fe;
+}
+
+/* Menu Section */
+.menu{
+    padding:100px 20px;
+    text-align:center;
+}
+
+.menu h2{
+    margin-bottom:40px;
+    font-size:35px;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.card{
+    width:250px;
+    padding:25px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    transition:0.4s;
+    opacity:0;
+    transform:translateY(50px);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 20px rgba(0,242,254,0.7);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.4);
+}
+
+/* Animations */
+@keyframes fadeInDown{
+    from{opacity:0; transform:translateY(-50px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeInUp{
+    from{opacity:0; transform:translateY(50px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.show{
+    opacity:1 !important;
+    transform:translateY(0) !important;
+    transition:1s;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>☁ CLOUD CAFE</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Fresh Food From The Cloud</h1>
+    <p>Fast Delivery • Hygienic Kitchen • Premium Taste</p>
+    <button class="btn">Order Now</button>
+</section>
+
+<section class="menu" id="menu">
+    <h2>Popular Items</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Veg Burger</h3>
+            <p>₹99</p>
+        </div>
+
+        <div class="card">
+            <h3>Cheese Pizza</h3>
+            <p>₹199</p>
+        </div>
+
+        <div class="card">
+            <h3>White Sauce Pasta</h3>
+            <p>₹149</p>
+        </div>
+
+        <div class="card">
+            <h3>Cold Coffee</h3>
+            <p>₹89</p>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <p>© 2026 CLOUD CAFE | Made with ❤️</p>
+</footer>
+
+<script>
+/* Scroll Animation */
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+
+    cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+
+        if(cardTop < trigger){
+            card.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
